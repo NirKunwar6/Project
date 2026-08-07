@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helping Hands — Nirdeshan Kunwar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root{
+    --night:#141a30;
+    --dusk:#2c3160;
+    --coral:#e8825a;
+    --gold:#f2c879;
+    --linen:#f6efe4;
+    --trust:#5b7fa6;
+    --ink:#0e1122;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--ink);
+    color:var(--linen);
+    overflow-x:hidden;
+  }
+  body[data-lang="np"] *{ font-family:'Noto Sans Devanagari', 'Work Sans', sans-serif; }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- LANGUAGE TOGGLE ---------- */
+  #langToggle{
+    position:fixed; top:20px; right:20px; z-index:50;
+    display:flex; background:rgba(14,17,34,0.65); border:1px solid rgba(246,239,228,0.2);
+    border-radius:999px; padding:4px; backdrop-filter: blur(8px);
+  }
+  #langToggle button{
+    border:none; background:transparent; color:#c3bfd6; font-family:'Work Sans';
+    font-size:0.82rem; font-weight:500; padding:8px 16px; border-radius:999px; cursor:pointer;
+    transition: all 0.25s ease;
+  }
+  #langToggle button.active{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-weight:600;
+  }
+  #langToggle button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+
+  /* ---------- SKY BACKDROP (fixed, shifts night -> dawn as user scrolls) ---------- */
+  #sky{
+    position:fixed; inset:0; z-index:-1;
+    background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 45%, var(--night) 100%);
+    transition: background 0.4s ease-out;
+  }
+  #sky::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(246,239,228,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 60% 15%, rgba(246,239,228,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 80% 45%, rgba(246,239,228,0.35), transparent),
+      radial-gradient(1px 1px at 35% 60%, rgba(246,239,228,0.3), transparent),
+      radial-gradient(2px 2px at 90% 25%, rgba(246,239,228,0.4), transparent),
+      radial-gradient(1px 1px at 10% 80%, rgba(246,239,228,0.3), transparent);
+    opacity:0.9;
+  }
+
+  section{ position:relative; width:100%; padding:0 24px; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding-top:80px; padding-bottom:80px;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:28px;
+    opacity:0; animation: rise 1s ease-out 0.2s forwards;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:1.06;
+    max-width:16ch;
+    background: linear-gradient(180deg, #fff 10%, var(--gold) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; animation: rise 1.1s ease-out 0.4s forwards;
+  }
+  body[data-lang="np"] h1{ font-family:'Noto Sans Devanagari', serif; max-width:20ch; font-size:clamp(2.2rem, 6vw, 4.2rem); }
+  h1 em{ font-style:italic; font-weight:300; }
+  body[data-lang="np"] h1 em{ font-style:normal; }
+  .hero-sub{
+    margin-top:26px; font-size:1.08rem; line-height:1.7; color:#d8d4e8;
+    max-width:46ch; font-weight:300;
+    opacity:0; animation: rise 1s ease-out 0.7s forwards;
+  }
+  .cta-row{
+    margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation: rise 1s ease-out 1s forwards;
+  }
+  .btn{
+    font-family:'Work Sans', sans-serif; font-size:0.95rem; font-weight:500;
+    padding:15px 34px; border-radius:999px; cursor:pointer; border:none;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  body[data-lang="np"] .btn{ font-family:'Noto Sans Devanagari'; }
+  .btn-primary{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-weight:600;
+    box-shadow: 0 8px 30px rgba(232,130,90,0.25);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 36px rgba(232,130,90,0.4); }
+  .btn-ghost{
+    background:transparent; color:var(--linen); border:1px solid rgba(246,239,228,0.28);
+  }
+  .btn-ghost:hover{ border-color:rgba(246,239,228,0.6); transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:#8b87ad;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue span{
+    width:1px; height:34px; background:linear-gradient(180deg, var(--gold), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  @keyframes rise{ from{ opacity:0; transform:translateY(22px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes pulse-line{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ---------- QUIET WORDS (philosophy strip) ---------- */
+  #philosophy{
+    padding:120px 24px;
+    display:flex; justify-content:center;
+  }
+  .philosophy-inner{
+    max-width:760px; text-align:center;
+  }
+  .philosophy-inner p{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.3rem, 3vw, 1.8rem); line-height:1.65; color:#eae6f2;
+  }
+  body[data-lang="np"] .philosophy-inner p{ font-family:'Noto Sans Devanagari'; font-style:normal; font-weight:400; }
+  .philosophy-inner .attr{
+    margin-top:22px; font-family:'Work Sans'; font-style:normal; font-size:0.82rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:500;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  #how{ padding:60px 24px 140px; }
+  .how-head{ text-align:center; margin-bottom:64px; }
+  .how-head .eyebrow{ animation:none; opacity:1; }
+  .how-head h2{
+    font-family:'Fraunces', serif; font-weight:400; font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--linen); margin-top:14px;
+  }
+  body[data-lang="np"] .how-head h2{ font-family:'Noto Sans Devanagari'; }
+  .how-grid{
+    max-width:920px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:rgba(246,239,228,0.12); border-radius:20px; overflow:hidden;
+  }
+  .how-card{
+    background:rgba(20,26,48,0.6); padding:38px 30px;
+  }
+  .how-card .mark{
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.6rem; color:var(--coral);
+  }
+  .how-card h3{
+    font-family:'Work Sans'; font-weight:600; font-size:1.05rem; margin:16px 0 10px; color:var(--linen);
+  }
+  body[data-lang="np"] .how-card h3{ font-family:'Noto Sans Devanagari'; }
+  .how-card p{ font-size:0.92rem; line-height:1.6; color:#c3bfd6; font-weight:300; }
+
+  @media (max-width:720px){
+    .how-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- FORM ---------- */
+  #reach{ padding:20px 24px 160px; display:flex; justify-content:center; }
+  .form-shell{
+    width:100%; max-width:640px;
+    background: linear-gradient(180deg, rgba(246,239,228,0.06), rgba(246,239,228,0.02));
+    border:1px solid rgba(246,239,228,0.14);
+    border-radius:28px;
+    padding:clamp(28px, 5vw, 56px);
+    backdrop-filter: blur(6px);
+  }
+  .form-head{ text-align:center; margin-bottom:38px; }
+  .form-head h2{
+    font-family:'Fraunces', serif; font-weight:400; font-size:clamp(1.7rem,4vw,2.3rem);
+    background: linear-gradient(120deg, var(--linen), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  body[data-lang="np"] .form-head h2{ font-family:'Noto Sans Devanagari'; }
+  .form-head p{ margin-top:12px; font-size:0.94rem; color:#c3bfd6; font-weight:300; line-height:1.6; }
+
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block; font-size:0.82rem; letter-spacing:0.04em; color:#e2ddef;
+    margin-bottom:8px; font-weight:500;
+  }
+  .field .hint{ font-weight:300; color:#8b87ad; font-size:0.78rem; margin-left:6px; }
+  input, textarea, select{
+    width:100%; padding:13px 16px; border-radius:12px;
+    background:rgba(14,17,34,0.55); border:1px solid rgba(246,239,228,0.16);
+    color:var(--linen); font-family:'Work Sans'; font-size:0.95rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  body[data-lang="np"] input, body[data-lang="np"] textarea, body[data-lang="np"] select{ font-family:'Noto Sans Devanagari'; }
+  input::placeholder, textarea::placeholder{ color:#6b6790; }
+  textarea{ resize:vertical; min-height:110px; line-height:1.6; }
+  input:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--gold); background:rgba(14,17,34,0.8);
+  }
+  select{ cursor:pointer; }
+  select option{ background:var(--ink); color:var(--linen); }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:520px){ .row2{ grid-template-columns:1fr; } }
+
+  .radio-group{ display:flex; gap:10px; flex-wrap:wrap; }
+  .radio-group input{ display:none; }
+  .radio-group label{
+    display:inline-flex; align-items:center; padding:10px 18px; border-radius:999px;
+    background:rgba(14,17,34,0.55); border:1px solid rgba(246,239,228,0.16);
+    font-size:0.86rem; font-weight:400; cursor:pointer; color:#d8d4e8;
+    transition: all 0.2s ease; margin:0;
+  }
+  .radio-group input:checked + label{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-weight:600; border-color:transparent;
+  }
+
+  input[type="file"]{
+    padding:11px 14px; cursor:pointer; font-size:0.88rem; color:#c3bfd6;
+  }
+  input[type="file"]::-webkit-file-upload-button{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); border:none; padding:8px 16px; border-radius:8px;
+    font-family:'Work Sans'; font-weight:600; font-size:0.82rem; cursor:pointer; margin-right:14px;
+  }
+  .field-note{
+    margin-top:8px; font-size:0.8rem; line-height:1.55; color:#8b87ad; font-weight:300;
+  }
+
+  .why-note{
+    display:flex; gap:12px; padding:16px 18px; border-radius:14px;
+    background:rgba(232,130,90,0.08); border:1px solid rgba(232,130,90,0.25);
+    font-size:0.82rem; line-height:1.6; color:#e8d4c8; font-weight:300; margin-bottom:18px;
+  }
+  .why-note .dot{ color:var(--coral); font-size:1.1rem; line-height:1; }
+  .why-note strong{ color:var(--gold); font-weight:600; }
+
+  .privacy-note{
+    display:flex; gap:12px; padding:16px 18px; border-radius:14px;
+    background:rgba(91,127,166,0.12); border:1px solid rgba(91,127,166,0.3);
+    font-size:0.82rem; line-height:1.6; color:#c3d4e8; font-weight:300; margin-bottom:26px;
+  }
+  .privacy-note .dot{ color:var(--trust); font-size:1.1rem; line-height:1; }
+
+  .submit-btn{
+    width:100%; padding:17px; border-radius:14px; border:none; cursor:pointer;
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-family:'Work Sans'; font-weight:600; font-size:1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  body[data-lang="np"] .submit-btn{ font-family:'Noto Sans Devanagari'; }
+  .submit-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(232,130,90,0.3); }
+  .submit-btn:disabled{ opacity:0.6; cursor:wait; transform:none; }
+  .submit-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .status-msg{
+    margin-top:18px; text-align:center; font-size:0.9rem; min-height:20px;
+    font-weight:400;
+  }
+  .status-msg.ok{ color:#9fd6a8; }
+  .status-msg.err{ color:#e8a08a; }
+
+  /* ---------- THANK YOU OVERLAY ---------- */
+  #thanksOverlay{
+    position:fixed; inset:0; z-index:100;
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(60,50,30,0.97), rgba(14,17,34,0.98) 70%);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition: opacity 0.5s ease;
+  }
+  #thanksOverlay.visible{
+    opacity:1; visibility:visible; pointer-events:auto;
+  }
+  .thanks-card{
+    max-width:520px; text-align:center;
+    transform: translateY(16px);
+    opacity:0;
+    transition: transform 0.6s ease 0.15s, opacity 0.6s ease 0.15s;
+  }
+  #thanksOverlay.visible .thanks-card{
+    transform: translateY(0);
+    opacity:1;
+  }
+  .thanks-glow{
+    width:76px; height:76px; margin:0 auto 30px;
+    border-radius:50%;
+    background: radial-gradient(circle, var(--gold), var(--coral) 75%);
+    box-shadow: 0 0 50px rgba(242,200,121,0.5), 0 0 100px rgba(232,130,90,0.25);
+    display:flex; align-items:center; justify-content:center;
+    animation: glow-pulse 2.6s ease-in-out infinite;
+  }
+  .thanks-glow svg{ width:32px; height:32px; }
+  @keyframes glow-pulse{
+    0%,100%{ box-shadow: 0 0 50px rgba(242,200,121,0.5), 0 0 100px rgba(232,130,90,0.25); }
+    50%{ box-shadow: 0 0 65px rgba(242,200,121,0.7), 0 0 130px rgba(232,130,90,0.4); }
+  }
+  .thanks-eyebrow{
+    font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:20px;
+  }
+  .thanks-card h2{
+    font-family:'Fraunces', serif; font-weight:400;
+    font-size:clamp(1.8rem, 5vw, 2.6rem); line-height:1.2;
+    background: linear-gradient(180deg, #fff 10%, var(--gold) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:20px;
+  }
+  body[data-lang="np"] .thanks-card h2{ font-family:'Noto Sans Devanagari'; }
+  .thanks-card p{
+    font-size:1.02rem; line-height:1.75; color:#d8d4e8; font-weight:300;
+    margin-bottom:10px;
+  }
+  .thanks-card .thanks-sign{
+    margin-top:26px; font-family:'Fraunces', serif; font-style:italic;
+    color:var(--gold); font-size:1rem;
+  }
+  body[data-lang="np"] .thanks-card .thanks-sign{ font-family:'Noto Sans Devanagari'; font-style:normal; }
+  .thanks-close{
+    margin-top:36px; padding:13px 30px; border-radius:999px; cursor:pointer;
+    background:transparent; border:1px solid rgba(246,239,228,0.28); color:var(--linen);
+    font-family:'Work Sans'; font-size:0.9rem; font-weight:500;
+    transition: all 0.25s ease;
+  }
+  body[data-lang="np"] .thanks-close{ font-family:'Noto Sans Devanagari'; }
+  .thanks-close:hover{ border-color:rgba(246,239,228,0.6); transform:translateY(-2px); }
+  .thanks-close:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  footer{
+    text-align:center; padding:44px 24px 60px; font-size:0.8rem; color:#6b6790; font-weight:300;
+  }
+  footer .sig{ font-family:'Fraunces', serif; font-style:italic; color:var(--gold); font-size:0.95rem; display:block; margin-bottom:8px; }
+  body[data-lang="np"] footer .sig{ font-family:'Noto Sans Devanagari'; font-style:normal; }
+</style>
+</head>
+<body data-lang="en">
+
+<div id="langToggle">
+  <button type="button" id="btnEn" class="active" onclick="setLang('en')">EN</button>
+  <button type="button" id="btnNp" onclick="setLang('np')">नेपाली</button>
+</div>
+
+<div id="sky"></div>
+
+<section id="hero">
+  <div class="eyebrow" data-en="Helping Hands" data-np="सहयोगी हात">Helping Hands</div>
+  <h1 data-en-html="God is with you.<br><em>So am I.</em>" data-np-html="भगवान तपाईंसँग हुनुहुन्छ।<br><em>म पनि।</em>">God is with you.<br><em>So am I.</em></h1>
+  <p class="hero-sub" data-en="If you're carrying something heavy — a financial emergency, a weight on your heart, or a problem you don't know how to name — you can bring it here." data-np="तपाईंले भारी कुरा एक्लै बोक्नुपर्दैन — आर्थिक आपतकाल होस्, मनको बोझ होस्, वा नाम नै थाहा नभएको समस्या होस् — यहाँ ल्याउन सक्नुहुन्छ।">
+    If you're carrying something heavy — a financial emergency, a weight on your heart, or a problem you don't know how to name — you can bring it here.
+  </p>
+  <div class="cta-row">
+    <a href="#reach" class="btn btn-primary" data-en="Tell me what's going on" data-np="मलाई के भइरहेको छ भन्नुहोस्">Tell me what's going on</a>
+    <a href="#how" class="btn btn-ghost" data-en="How this works" data-np="यो कसरी काम गर्छ">How this works</a>
+  </div>
+  <div class="scroll-cue"><span></span><span data-en="scroll" data-np="स्क्रोल गर्नुहोस्">scroll</span></div>
+</section>
+
+<section id="philosophy">
+  <div class="philosophy-inner">
+    <p data-en="&quot;Dream without limits, work without excuses, fail with courage, rise with purpose, leave a legacy that inspires.&quot;" data-np="&quot;सीमा बिना सपना देख्नुहोस्, बहाना बिना काम गर्नुहोस्, साहसका साथ असफल हुनुहोस्, उद्देश्यका साथ उठ्नुहोस्, प्रेरणा दिने विरासत छोड्नुहोस्।&quot;">"Dream without limits, work without excuses, fail with courage, rise with purpose, leave a legacy that inspires."</p>
+    <div class="attr" data-en="— what I try to live by, and what I want for you too" data-np="— यो मैले जिउन खोजेको कुरा हो, र तपाईंको लागि पनि चाहेको कुरा हो">— what I try to live by, and what I want for you too</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="how-head">
+    <div class="eyebrow" data-en="Before you write" data-np="लेख्नुअघि">Before you write</div>
+    <h2 data-en="Nothing here is automatic" data-np="यहाँ केही पनि स्वचालित छैन">Nothing here is automatic</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="mark">01</div>
+      <h3 data-en="You share honestly" data-np="तपाईं इमानदारीपूर्वक बताउनुहोस्">You share honestly</h3>
+      <p data-en="Tell me what's really happening — the situation, what you need, and why. The more clearly I understand, the better I can actually help." data-np="वास्तवमा के भइरहेको छ भन्नुहोस् — अवस्था, तपाईंलाई के चाहिन्छ, र किन। मैले जति स्पष्ट बुझ्छु, त्यति नै राम्रोसँग सहयोग गर्न सक्छु।">Tell me what's really happening — the situation, what you need, and why. The more clearly I understand, the better I can actually help.</p>
+    </div>
+    <div class="how-card">
+      <div class="mark">02</div>
+      <h3 data-en="It comes straight to me" data-np="यो सीधै मलाई आउँछ">It comes straight to me</h3>
+      <p data-en="Your message is sent directly to my own inbox. No one else sees it. I read every single submission myself." data-np="तपाईंको सन्देश सीधै मेरो इनबक्समा जान्छ। यो अरू कसैले देख्दैन। म हरेक सन्देश आफैं पढ्छु।">Your message is sent directly to my own inbox. No one else sees it. I read every single submission myself.</p>
+    </div>
+    <div class="how-card">
+      <div class="mark">03</div>
+      <h3 data-en="I respond personally" data-np="म व्यक्तिगत रूपमा जवाफ दिन्छु">I respond personally</h3>
+      <p data-en="I'll reach out using the contact details you give me — whether that's with support, guidance, or simply someone to talk to." data-np="तपाईंले दिनुभएको सम्पर्क विवरण प्रयोग गरेर म सम्पर्क गर्नेछु — सहयोग, मार्गदर्शन, वा कुरा गर्ने साथी जे भए पनि।">I'll reach out using the contact details you give me — whether that's with support, guidance, or simply someone to talk to.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reach">
+  <div class="form-shell">
+    <div class="form-head">
+      <h2 data-en="What's on your heart?" data-np="तपाईंको मनमा के छ?">What's on your heart?</h2>
+      <p data-en="Take your time. Every field helps me understand your situation exactly, so I can help in the right way." data-np="आफ्नो समय लिनुहोस्। हरेक विवरणले मलाई तपाईंको अवस्था ठ्याक्कै बुझ्न मद्दत गर्छ, ताकि म सही तरिकाले सहयोग गर्न सकूँ।">Take your time. Every field helps me understand your situation exactly, so I can help in the right way.</p>
+    </div>
+
+        <form id="helpForm" enctype="multipart/form-data">
+      <input type="hidden" name="to_email" value="nirkunwar6@gmail.com">
+      <div class="field">
+        <label for="name" data-en="Your full name" data-np="तपाईंको पूरा नाम">Your full name</label>
+        <input type="text" id="name" name="name" data-en-ph="e.g. Sita Sharma" data-np-ph="जस्तै: सीता शर्मा" placeholder="e.g. Sita Sharma" required>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="phone" data-en="Phone number" data-np="फोन नम्बर">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="98XXXXXXXX" required>
+        </div>
+        <div class="field">
+          <label for="email"><span data-en="Email" data-np="इमेल">Email</span> <span class="hint" data-en="(optional)" data-np="(वैकल्पिक)">(optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="location" data-en="Location" data-np="ठेगाना / स्थान">Location</label>
+          <input type="text" id="location" name="location" data-en-ph="City / area" data-np-ph="शहर / क्षेत्र" placeholder="City / area" required>
+        </div>
+        <div class="field">
+          <label for="age"><span data-en="Age" data-np="उमेर">Age</span> <span class="hint" data-en="(optional)" data-np="(वैकल्पिक)">(optional)</span></label>
+          <input type="number" id="age" name="age" data-en-ph="e.g. 22" data-np-ph="जस्तै: २२" placeholder="e.g. 22" min="1" max="120">
+        </div>
+      </div>
+
+      <div class="field">
+        <label data-en="What kind of help do you need?" data-np="तपाईंलाई कस्तो खालको सहयोग चाहिन्छ?">What kind of help do you need?</label>
+        <div class="radio-group">
+          <input type="radio" id="t1" name="helpType" value="Financial emergency" checked>
+          <label for="t1" data-en="Financial emergency" data-np="आर्थिक आपतकाल">Financial emergency</label>
+          <input type="radio" id="t2" name="helpType" value="Emotional support">
+          <label for="t2" data-en="Emotional support" data-np="भावनात्मक सहयोग">Emotional support</label>
+          <input type="radio" id="t3" name="helpType" value="Something else">
+          <label for="t3" data-en="Something else" data-np="अरू केही">Something else</label>
+        </div>
+      </div>
+
+      <div class="field" id="amountField">
+        <label for="amount"><span data-en="Amount needed" data-np="आवश्यक रकम">Amount needed</span> <span class="hint" data-en="(if financial — approximate is fine)" data-np="(आर्थिक भए — अनुमानित भए पनि हुन्छ)">(if financial — approximate is fine)</span></label>
+        <input type="text" id="amount" name="amount" data-en-ph="e.g. NPR 5,000" data-np-ph="जस्तै: रु ५,०००" placeholder="e.g. NPR 5,000">
+      </div>
+
+      <div class="field">
+        <label for="relation" data-en="How do you know me?" data-np="तपाईं मलाई कसरी चिन्नुहुन्छ?">How do you know me?</label>
+        <select id="relation" name="relation">
+          <option value="Friend" data-en="Friend" data-np="साथी">Friend</option>
+          <option value="Family" data-en="Family" data-np="परिवार">Family</option>
+          <option value="Follower / saw your content" data-en="Follower — saw your content online" data-np="फलोअर — तपाईंको सामग्री देखेको">Follower — saw your content online</option>
+          <option value="Colleague / classmate" data-en="Colleague or classmate" data-np="सहकर्मी वा सहपाठी">Colleague or classmate</option>
+          <option value="Stranger" data-en="We haven't met — stranger reaching out" data-np="हामी भेटेका छैनौं — अपरिचित व्यक्ति">We haven't met — stranger reaching out</option>
+          <option value="Other" data-en="Other" data-np="अन्य">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="urgency" data-en="How urgent is this?" data-np="यो कति जरुरी छ?">How urgent is this?</label>
+        <select id="urgency" name="urgency">
+          <option value="Within a day" data-en="Within a day — it's urgent" data-np="एक दिन भित्र — यो जरुरी छ">Within a day — it's urgent</option>
+          <option value="This week" data-en="Sometime this week" data-np="यो हप्ता कुनै समय">Sometime this week</option>
+          <option value="No rush" data-en="No rush, whenever you can" data-np="हतार छैन, तपाईंलाई जुनसुकै बेला">No rush, whenever you can</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reason" data-en="Tell me your situation, honestly" data-np="तपाईंको अवस्था इमानदारीपूर्वक बताउनुहोस्">Tell me your situation, honestly</label>
+        <textarea id="reason" name="reason" data-en-ph="What happened? What do you need, and why? Share as much detail as feels right — this is what helps me understand you." data-np-ph="के भयो? तपाईंलाई के चाहिन्छ, र किन? जति विस्तार उचित लाग्छ त्यति साझा गर्नुहोस् — यसैले मलाई तपाईंलाई बुझ्न मद्दत गर्छ।" placeholder="What happened? What do you need, and why? Share as much detail as feels right — this is what helps me understand you." required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="proof"><span data-en="Proof of your situation" data-np="तपाईंको अवस्थाको प्रमाण">Proof of your situation</span> <span class="hint" data-en="(photo or video, optional)" data-np="(फोटो वा भिडियो, वैकल्पिक)">(photo or video, optional)</span></label>
+        <input type="file" id="proof" name="attachment" accept="image/*,video/*">
+        <p class="field-note" data-en="A photo or short video — a bill, a report, a document, anything real — helps me act faster and with more confidence. This is optional, but it does move you ahead of messages I can't verify." data-np="फोटो वा छोटो भिडियो — बिल, रिपोर्ट, कागजात, जुनसुकै वास्तविक कुरा — ले मलाई छिटो र भरोसाका साथ काम गर्न मद्दत गर्छ। यो वैकल्पिक हो, तर यसले तपाईंलाई प्रमाणित नभएका सन्देशहरूभन्दा अगाडि राख्छ।">A photo or short video — a bill, a report, a document, anything real — helps me act faster and with more confidence. This is optional, but it does move you ahead of messages I can't verify.</p>
+      </div>
+
+      <div class="why-note">
+        <span class="dot">●</span>
+        <span data-en-html="<strong>Why I ask these questions:</strong> I want to help everyone who reaches out, but I also have to be careful — a written message alone can be sincere or it can be exaggerated, and I have no way to tell the difference from words alone. Knowing who you are to me and seeing some proof, even something small, means I can trust the situation and help faster instead of guessing." data-np-html="<strong>म किन यी प्रश्नहरू सोध्छु:</strong> मलाई सम्पर्क गर्ने सबैलाई सहयोग गर्न मन छ, तर सावधान पनि हुनुपर्छ — लिखित सन्देश मात्र साँचो पनि हुन सक्छ, बढाइचढाइ पनि हुन सक्छ, र शब्दबाट मात्र फरक छुट्याउने उपाय मसँग छैन। तपाईं मसँग को हुनुहुन्छ भन्ने थाहा पाउनु र सानो भए पनि प्रमाण देख्नुले मलाई अवस्थामाथि भरोसा गर्न र अनुमान लगाउनुको सट्टा छिटो सहयोग गर्न मद्दत गर्छ।">
+          <strong>Why I ask these questions:</strong> I want to help everyone who reaches out, but I also have to be careful — a written message alone can be sincere or it can be exaggerated, and I have no way to tell the difference from words alone. Knowing who you are to me and seeing some proof, even something small, means I can trust the situation and help faster instead of guessing.
+        </span>
+      </div>
+
+      <div class="privacy-note">
+        <span class="dot">●</span>
+        <span data-en="What you share here goes only to my personal inbox — I read it myself, and I won't share your information with anyone. Please only share what you're comfortable sharing." data-np="तपाईंले यहाँ साझा गर्नुभएको कुरा मेरो व्यक्तिगत इनबक्समा मात्र जान्छ — म आफैं पढ्छु, र तपाईंको जानकारी कसैसँग साझा गर्दिनँ। तपाईंलाई सहज लाग्ने कुरा मात्र साझा गर्नुहोस्।">What you share here goes only to my personal inbox — I read it myself, and I won't share your information with anyone. Please only share what you're comfortable sharing.</span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn" data-en="Send this to me" data-np="मलाई यो पठाउनुहोस्">Send this to me</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span class="sig" data-en="Rise with purpose." data-np="उद्देश्यका साथ उठ्नुहोस्।">Rise with purpose.</span>
+  <span data-en="You are not alone in this. — Nirdeshan" data-np="तपाईं यसमा एक्लै हुनुहुन्न। — निर्देशन">You are not alone in this. — Nirdeshan</span>
+</footer>
+
+<!-- THANK YOU OVERLAY - MUST BE AT THE END -->
+<div id="thanksOverlay" role="alert" aria-live="polite">
+  <div class="thanks-card">
+    <div class="thanks-glow">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 12.5L9.5 18L20 6.5" stroke="#141a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="thanks-eyebrow" data-en="Message received" data-np="सन्देश प्राप्त भयो">Message received</div>
+    <h2 data-en="Thank you for trusting me with this." data-np="यो मलाई विश्वास गरेर बताउनुभएकोमा धन्यवाद।">Thank you for trusting me with this.</h2>
+    <p data-en="I've received what you shared, and I will get back to you as soon as I possibly can." data-np="तपाईंले साझा गर्नुभएको कुरा मैले पाएँ, र म सकेसम्म चाँडो तपाईंलाई सम्पर्क गर्नेछु।">I've received what you shared, and I will get back to you as soon as I possibly can.</p>
+    <p data-en="Please don't worry. I will try my very best to help you." data-np="कृपया चिन्ता नलिनुहोस्। म तपाईंलाई सहयोग गर्न सक्दो प्रयास गर्नेछु।">Please don't worry. I will try my very best to help you.</p>
+    <div class="thanks-sign" data-en="You reached out, and that already took courage. — Nirdeshan" data-np="तपाईंले सम्पर्क गर्नुभयो, र त्यसैले नै साहस देखाउनुभयो। — निर्देशन">You reached out, and that already took courage. — Nirdeshan</div>
+    <button type="button" class="thanks-close" id="thanksClose" data-en="Close" data-np="बन्द गर्नुहोस्">Close</button>
+  </div>
+</div>
+
+<script>
+  // ---- Language toggle ----
+  const translatedTexts = {
+    sending: { en: "Sending...", np: "पठाउँदै..." },
+    submitLabel: { en: "Send this to me", np: "मलाई यो पठाउनुहोस्" },
+    ok: { en: "Thank you. Your message reached me — I'll be in touch soon.", np: "धन्यवाद। तपाईंको सन्देश मलाई पुग्यो — म चाँडै सम्पर्क गर्नेछु।" },
+    err: { en: "Something went wrong sending this. Please try again, or reach out directly.", np: "पठाउँदा समस्या भयो। फेरि प्रयास गर्नुहोस्, वा सिधै सम्पर्क गर्नुहोस्।" }
+  };
+  let currentLang = 'en';
+
+  function setLang(lang){
+    currentLang = lang;
+    document.body.setAttribute('data-lang', lang);
+    document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+    document.getElementById('btnNp').classList.toggle('active', lang === 'np');
+    document.documentElement.setAttribute('lang', lang === 'np' ? 'ne' : 'en');
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const val = lang === 'np' ? el.getAttribute('data-np') : el.getAttribute('data-en');
+      if (val !== null) el.textContent = val;
+    });
+    document.querySelectorAll('[data-en-html]').forEach(el => {
+      const val = lang === 'np' ? el.getAttribute('data-np-html') : el.getAttribute('data-en-html');
+      if (val !== null) el.innerHTML = val;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach(el => {
+      const val = lang === 'np' ? el.getAttribute('data-np-ph') : el.getAttribute('data-en-ph');
+      if (val !== null) el.setAttribute('placeholder', val);
+    });
+  }
+
+  // Sky shifts from night toward a soft dawn gold as the visitor scrolls toward the form
+  const sky = document.getElementById('sky');
+  function updateSky(){
+    const scrollFrac = Math.min(window.scrollY / (document.body.scrollHeight - window.innerHeight), 1);
+    const warmth = Math.min(scrollFrac * 1.4, 1);
+    sky.style.background = `linear-gradient(180deg,
+      #141a30 0%,
+      rgba(44,49,96,${0.9}) 30%,
+      rgba(${Math.round(44+warmth*70)},${Math.round(49+warmth*55)},${Math.round(96-warmth*40)},0.95) 60%,
+      rgba(${Math.round(20+warmth*40)},${Math.round(23+warmth*20)},${Math.round(46-warmth*10)},1) 100%)`;
+  }
+  window.addEventListener('scroll', updateSky, { passive:true });
+  updateSky();
+
+  // Show/hide amount field based on help type
+  const amountField = document.getElementById('amountField');
+  function syncAmountVisibility(){
+    const selected = document.querySelector('input[name="helpType"]:checked').value;
+    amountField.style.display = selected === 'Financial emergency' ? 'block' : 'none';
+  }
+  document.querySelectorAll('input[name="helpType"]').forEach(r => r.addEventListener('change', syncAmountVisibility));
+  syncAmountVisibility();
+
+  // ---- EmailJS setup ----
+  if (typeof emailjs === "undefined") {
+    console.error("EmailJS SDK failed to load. Check your internet connection or the script tag URL.");
+  } else {
+    emailjs.init({ publicKey: "c5fNBEN8cGASzLmmZ" });
+  }
+
+  const EMAILJS_SERVICE_ID = "service_baqjkyb";
+  const EMAILJS_TEMPLATE_ID = "template_mhhagjq";
+
+  const form = document.getElementById('helpForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  const thanksOverlay = document.getElementById('thanksOverlay');
+  const thanksCloseBtn = document.getElementById('thanksClose');
+
+  // Close button listener
+  if (thanksCloseBtn) {
+    thanksCloseBtn.addEventListener('click', function(){
+      thanksOverlay.classList.remove('visible');
+    });
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && thanksOverlay.classList.contains('visible')) {
+      thanksOverlay.classList.remove('visible');
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    if (typeof emailjs === "undefined") {
+      statusMsg.textContent = translatedTexts.err[currentLang];
+      statusMsg.classList.add("err");
+      console.error("EmailJS SDK not available — check the script tag and your network connection.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = translatedTexts.sending[currentLang];
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+
+    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+      .then(function(){
+        console.log("✓ Email sent successfully!");
+        statusMsg.textContent = "";
+        statusMsg.className = "status-msg";
+        form.reset();
+        syncAmountVisibility();
+        // Show thank you overlay
+        thanksOverlay.classList.add("visible");
+      })
+      .catch(function(err){
+        console.error("EmailJS Error:", err);
+        statusMsg.textContent = translatedTexts.err[currentLang];
+        statusMsg.classList.add("err");
+      })
+      .finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = translatedTexts.submitLabel[currentLang];
+      });
+  });
+</script>
+
+</body>
+</html>
