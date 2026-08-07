@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helping Hands — Nirdeshan Kunwar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/email.js/3.2.0/email.min.js"></script>
+<style>
+  :root{
+    --night:#141a30;
+    --dusk:#2c3160;
+    --coral:#e8825a;
+    --gold:#f2c879;
+    --linen:#f6efe4;
+    --trust:#5b7fa6;
+    --ink:#0e1122;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--ink);
+    color:var(--linen);
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- SKY BACKDROP (fixed, shifts night -> dawn as user scrolls) ---------- */
+  #sky{
+    position:fixed; inset:0; z-index:-1;
+    background: linear-gradient(180deg, var(--night) 0%, var(--dusk) 45%, var(--night) 100%);
+    transition: background 0.4s ease-out;
+  }
+  #sky::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(246,239,228,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 60% 15%, rgba(246,239,228,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 80% 45%, rgba(246,239,228,0.35), transparent),
+      radial-gradient(1px 1px at 35% 60%, rgba(246,239,228,0.3), transparent),
+      radial-gradient(2px 2px at 90% 25%, rgba(246,239,228,0.4), transparent),
+      radial-gradient(1px 1px at 10% 80%, rgba(246,239,228,0.3), transparent);
+    opacity:0.9;
+  }
+
+  section{ position:relative; width:100%; padding:0 24px; }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding-top:80px; padding-bottom:80px;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold); font-weight:500; margin-bottom:28px;
+    opacity:0; animation: rise 1s ease-out 0.2s forwards;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:1.06;
+    max-width:16ch;
+    background: linear-gradient(180deg, #fff 10%, var(--gold) 90%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    opacity:0; animation: rise 1.1s ease-out 0.4s forwards;
+  }
+  h1 em{ font-style:italic; font-weight:300; }
+  .hero-sub{
+    margin-top:26px; font-size:1.08rem; line-height:1.7; color:#d8d4e8;
+    max-width:46ch; font-weight:300;
+    opacity:0; animation: rise 1s ease-out 0.7s forwards;
+  }
+  .hero-sub .np{ display:block; margin-top:6px; color:#a9a4c6; font-size:0.98rem; }
+  .cta-row{
+    margin-top:44px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation: rise 1s ease-out 1s forwards;
+  }
+  .btn{
+    font-family:'Work Sans', sans-serif; font-size:0.95rem; font-weight:500;
+    padding:15px 34px; border-radius:999px; cursor:pointer; border:none;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .btn-primary{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-weight:600;
+    box-shadow: 0 8px 30px rgba(232,130,90,0.25);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 36px rgba(232,130,90,0.4); }
+  .btn-ghost{
+    background:transparent; color:var(--linen); border:1px solid rgba(246,239,228,0.28);
+  }
+  .btn-ghost:hover{ border-color:rgba(246,239,228,0.6); transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    font-size:0.72rem; letter-spacing:0.18em; text-transform:uppercase; color:#8b87ad;
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue span{
+    width:1px; height:34px; background:linear-gradient(180deg, var(--gold), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  @keyframes rise{ from{ opacity:0; transform:translateY(22px);} to{ opacity:1; transform:translateY(0);} }
+  @keyframes pulse-line{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ---------- QUIET WORDS (philosophy strip) ---------- */
+  #philosophy{
+    padding:120px 24px;
+    display:flex; justify-content:center;
+  }
+  .philosophy-inner{
+    max-width:760px; text-align:center;
+  }
+  .philosophy-inner p{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:300;
+    font-size:clamp(1.3rem, 3vw, 1.8rem); line-height:1.65; color:#eae6f2;
+  }
+  .philosophy-inner .attr{
+    margin-top:22px; font-family:'Work Sans'; font-style:normal; font-size:0.82rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); font-weight:500;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  #how{ padding:60px 24px 140px; }
+  .how-head{ text-align:center; margin-bottom:64px; }
+  .how-head .eyebrow{ animation:none; opacity:1; }
+  .how-head h2{
+    font-family:'Fraunces', serif; font-weight:400; font-size:clamp(1.8rem,4vw,2.6rem);
+    color:var(--linen); margin-top:14px;
+  }
+  .how-grid{
+    max-width:920px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:rgba(246,239,228,0.12); border-radius:20px; overflow:hidden;
+  }
+  .how-card{
+    background:rgba(20,26,48,0.6); padding:38px 30px;
+  }
+  .how-card .mark{
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.6rem; color:var(--coral);
+  }
+  .how-card h3{
+    font-family:'Work Sans'; font-weight:600; font-size:1.05rem; margin:16px 0 10px; color:var(--linen);
+  }
+  .how-card p{ font-size:0.92rem; line-height:1.6; color:#c3bfd6; font-weight:300; }
+
+  @media (max-width:720px){
+    .how-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- FORM ---------- */
+  #reach{ padding:20px 24px 160px; display:flex; justify-content:center; }
+  .form-shell{
+    width:100%; max-width:640px;
+    background: linear-gradient(180deg, rgba(246,239,228,0.06), rgba(246,239,228,0.02));
+    border:1px solid rgba(246,239,228,0.14);
+    border-radius:28px;
+    padding:clamp(28px, 5vw, 56px);
+    backdrop-filter: blur(6px);
+  }
+  .form-head{ text-align:center; margin-bottom:38px; }
+  .form-head h2{
+    font-family:'Fraunces', serif; font-weight:400; font-size:clamp(1.7rem,4vw,2.3rem);
+    background: linear-gradient(120deg, var(--linen), var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .form-head p{ margin-top:12px; font-size:0.94rem; color:#c3bfd6; font-weight:300; line-height:1.6; }
+
+  .field{ margin-bottom:22px; }
+  .field label{
+    display:block; font-size:0.82rem; letter-spacing:0.04em; color:#e2ddef;
+    margin-bottom:8px; font-weight:500;
+  }
+  .field .hint{ font-weight:300; color:#8b87ad; font-size:0.78rem; margin-left:6px; }
+  input, textarea, select{
+    width:100%; padding:13px 16px; border-radius:12px;
+    background:rgba(14,17,34,0.55); border:1px solid rgba(246,239,228,0.16);
+    color:var(--linen); font-family:'Work Sans'; font-size:0.95rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  input::placeholder, textarea::placeholder{ color:#6b6790; }
+  textarea{ resize:vertical; min-height:110px; line-height:1.6; }
+  input:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--gold); background:rgba(14,17,34,0.8);
+  }
+  select{ cursor:pointer; }
+  select option{ background:var(--ink); color:var(--linen); }
+
+  .row2{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:520px){ .row2{ grid-template-columns:1fr; } }
+
+  .radio-group{ display:flex; gap:10px; flex-wrap:wrap; }
+  .radio-group input{ display:none; }
+  .radio-group label{
+    display:inline-flex; align-items:center; padding:10px 18px; border-radius:999px;
+    background:rgba(14,17,34,0.55); border:1px solid rgba(246,239,228,0.16);
+    font-size:0.86rem; font-weight:400; cursor:pointer; color:#d8d4e8;
+    transition: all 0.2s ease; margin:0;
+  }
+  .radio-group input:checked + label{
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-weight:600; border-color:transparent;
+  }
+
+  .privacy-note{
+    display:flex; gap:12px; padding:16px 18px; border-radius:14px;
+    background:rgba(91,127,166,0.12); border:1px solid rgba(91,127,166,0.3);
+    font-size:0.82rem; line-height:1.6; color:#c3d4e8; font-weight:300; margin-bottom:26px;
+  }
+  .privacy-note .dot{ color:var(--trust); font-size:1.1rem; line-height:1; }
+
+  .submit-btn{
+    width:100%; padding:17px; border-radius:14px; border:none; cursor:pointer;
+    background: linear-gradient(120deg, var(--coral), var(--gold));
+    color:var(--ink); font-family:'Work Sans'; font-weight:600; font-size:1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .submit-btn:hover{ transform:translateY(-2px); box-shadow:0 10px 30px rgba(232,130,90,0.3); }
+  .submit-btn:disabled{ opacity:0.6; cursor:wait; transform:none; }
+  .submit-btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .status-msg{
+    margin-top:18px; text-align:center; font-size:0.9rem; min-height:20px;
+    font-weight:400;
+  }
+  .status-msg.ok{ color:#9fd6a8; }
+  .status-msg.err{ color:#e8a08a; }
+
+  footer{
+    text-align:center; padding:44px 24px 60px; font-size:0.8rem; color:#6b6790; font-weight:300;
+  }
+  footer .sig{ font-family:'Fraunces', serif; font-style:italic; color:var(--gold); font-size:0.95rem; display:block; margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+
+<section id="hero">
+  <div class="eyebrow">Helping Hands</div>
+  <h1>God is with you.<br><em>So am I.</em></h1>
+  <p class="hero-sub">
+    If you're carrying something heavy — a financial emergency, a weight on your heart, or a problem you don't know how to name — you can bring it here.
+    <span class="np">तपाईंले बोकिरहनु परेको छैन। यहाँ लेख्नुहोस्, म सुन्छु।</span>
+  </p>
+  <div class="cta-row">
+    <a href="#reach" class="btn btn-primary">Tell me what's going on</a>
+    <a href="#how" class="btn btn-ghost">How this works</a>
+  </div>
+  <div class="scroll-cue"><span></span>scroll</div>
+</section>
+
+<section id="philosophy">
+  <div class="philosophy-inner">
+    <p>"Dream without limits, work without excuses, fail with courage, rise with purpose, leave a legacy that inspires."</p>
+    <div class="attr">— what I try to live by, and what I want for you too</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="how-head">
+    <div class="eyebrow">Before you write</div>
+    <h2>Nothing here is automatic</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="mark">01</div>
+      <h3>You share honestly</h3>
+      <p>Tell me what's really happening — the situation, what you need, and why. The more clearly I understand, the better I can actually help.</p>
+    </div>
+    <div class="how-card">
+      <div class="mark">02</div>
+      <h3>It comes straight to me</h3>
+      <p>Your message is sent directly to my own inbox. No one else sees it. I read every single submission myself.</p>
+    </div>
+    <div class="how-card">
+      <div class="mark">03</div>
+      <h3>I respond personally</h3>
+      <p>I'll reach out using the contact details you give me — whether that's with support, guidance, or simply someone to talk to.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reach">
+  <div class="form-shell">
+    <div class="form-head">
+      <h2>What's on your heart?</h2>
+      <p>Take your time. Every field helps me understand your situation exactly, so I can help in the right way.</p>
+    </div>
+
+    <form id="helpForm">
+      <div class="field">
+        <label for="name">Your full name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Sita Sharma" required>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="98XXXXXXXX" required>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="hint">(optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" placeholder="City / area" required>
+        </div>
+        <div class="field">
+          <label for="age">Age <span class="hint">(optional)</span></label>
+          <input type="number" id="age" name="age" placeholder="e.g. 22" min="1" max="120">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>What kind of help do you need?</label>
+        <div class="radio-group">
+          <input type="radio" id="t1" name="helpType" value="Financial emergency" checked>
+          <label for="t1">Financial emergency</label>
+          <input type="radio" id="t2" name="helpType" value="Emotional support">
+          <label for="t2">Emotional support</label>
+          <input type="radio" id="t3" name="helpType" value="Something else">
+          <label for="t3">Something else</label>
+        </div>
+      </div>
+
+      <div class="field" id="amountField">
+        <label for="amount">Amount needed <span class="hint">(if financial — approximate is fine)</span></label>
+        <input type="text" id="amount" name="amount" placeholder="e.g. NPR 5,000">
+      </div>
+
+      <div class="field">
+        <label for="urgency">How urgent is this?</label>
+        <select id="urgency" name="urgency">
+          <option value="Within a day">Within a day — it's urgent</option>
+          <option value="This week">Sometime this week</option>
+          <option value="No rush">No rush, whenever you can</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="reason">Tell me your situation, honestly</label>
+        <textarea id="reason" name="reason" placeholder="What happened? What do you need, and why? Share as much detail as feels right — this is what helps me understand you." required></textarea>
+      </div>
+
+      <div class="privacy-note">
+        <span class="dot">●</span>
+        <span>What you share here goes only to my personal inbox — I read it myself, and I won't share your information with anyone. Please only share what you're comfortable sharing.</span>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Send this to me</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <span class="sig">Rise with purpose.</span>
+  You are not alone in this. — Nirdeshan
+</footer>
+
+<script>
+  // Sky shifts from night toward a soft dawn gold as the visitor scrolls toward the form —
+  // "rise with purpose" made literal.
+  const sky = document.getElementById('sky');
+  function updateSky(){
+    const scrollFrac = Math.min(window.scrollY / (document.body.scrollHeight - window.innerHeight), 1);
+    const warmth = Math.min(scrollFrac * 1.4, 1);
+    sky.style.background = `linear-gradient(180deg,
+      #141a30 0%,
+      rgba(44,49,96,${0.9}) 30%,
+      rgba(${Math.round(44+warmth*70)},${Math.round(49+warmth*55)},${Math.round(96-warmth*40)},0.95) 60%,
+      rgba(${Math.round(20+warmth*40)},${Math.round(23+warmth*20)},${Math.round(46-warmth*10)},1) 100%)`;
+  }
+  window.addEventListener('scroll', updateSky, { passive:true });
+  updateSky();
+
+  // Show/hide amount field based on help type
+  const amountField = document.getElementById('amountField');
+  document.querySelectorAll('input[name="helpType"]').forEach(r => {
+    r.addEventListener('change', () => {
+      amountField.style.display = r.value === 'Financial emergency' && r.checked ? 'block' : amountField.style.display;
+    });
+  });
+  function syncAmountVisibility(){
+    const selected = document.querySelector('input[name="helpType"]:checked').value;
+    amountField.style.display = selected === 'Financial emergency' ? 'block' : 'none';
+  }
+  document.querySelectorAll('input[name="helpType"]').forEach(r => r.addEventListener('change', syncAmountVisibility));
+  syncAmountVisibility();
+
+  // ---- EmailJS setup ----
+  // Replace these three values with your own EmailJS account details.
+  // 1. Go to emailjs.com -> Email Services -> use your existing service or add one
+  // 2. Create a new Email Template for this form with matching field names below
+  // 3. Paste your Public Key, Service ID, and Template ID here
+  (function(){
+    emailjs.init("YOUR_PUBLIC_KEY");
+  })();
+
+  const form = document.getElementById('helpForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusMsg = document.getElementById('statusMsg');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+
+    const params = {
+      name: form.name.value,
+      phone: form.phone.value,
+      email: form.email.value || "Not provided",
+      location: form.location.value,
+      age: form.age.value || "Not provided",
+      help_type: form.helpType.value,
+      amount: form.amount.value || "N/A",
+      urgency: form.urgency.value,
+      reason: form.reason.value,
+      to_email: "nirkunwar6@gmail.com"
+    };
+
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", params)
+      .then(function(){
+        statusMsg.textContent = "Thank you. Your message reached me — I'll be in touch soon.";
+        statusMsg.classList.add("ok");
+        form.reset();
+        syncAmountVisibility();
+      })
+      .catch(function(err){
+        statusMsg.textContent = "Something went wrong sending this. Please try again, or reach out directly.";
+        statusMsg.classList.add("err");
+        console.error(err);
+      })
+      .finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send this to me";
+      });
+  });
+</script>
+
+</body>
+</html>
