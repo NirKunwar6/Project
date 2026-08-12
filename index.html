@@ -458,24 +458,37 @@
         </div>
       </div>
 
-      <div class="field" id="amountField">
-        <label for="amount"><span data-en="Amount needed" data-np="आवश्यक रकम">Amount needed</span> <span class="hint" data-en="(if financial — approximate is fine)" data-np="(आर्थिक भए — अनुमानित भए पनि हुन्छ)">(if financial — approximate is fine)</span></label>
-        <input type="text" id="amount" name="amount" data-en-ph="e.g. NPR 5,000" data-np-ph="जस्तै: रु ५,०००" placeholder="e.g. NPR 5,000">
-      </div>
+     <div class="field" id="amountField">
+  <label for="amount"><span data-en="Amount needed" data-np="आवश्यक रकम">Amount needed</span> <span class="hint" data-en="(if financial — approximate is fine)" data-np="(आर्थिक भए — अनुमानित भए पनि हुन्छ)">(if financial — approximate is fine)</span></label>
+  <input type="text" id="amount" name="amount" data-en-ph="e.g. NPR 5,000" data-np-ph="जस्तै: रु ५,०००" placeholder="e.g. NPR 5,000">
+</div>
 
-      <div class="field">
-        <label for="relation" data-en="How do you know me?" data-np="तपाईं मलाई कसरी चिन्नुहुन्छ?">How do you know me?</label>
-        <select id="relation" name="relation">
-          <option value="Friend" data-en="Friend" data-np="साथी">Friend</option>
-          <option value="Family" data-en="Family" data-np="परिवार">Family</option>
-          <option value="Follower / saw your content" data-en="Follower — saw your content online" data-np="फलोअर — तपाईंको सामग्री देखेको">Follower — saw your content online</option>
-          <option value="Colleague / classmate" data-en="Colleague or classmate" data-np="सहकर्मी वा सहपाठी">Colleague or classmate</option>
-          <option value="Stranger" data-en="We haven't met — stranger reaching out" data-np="हामी भेटेका छैनौं — अपरिचित व्यक्ति">We haven't met — stranger reaching out</option>
-          <option value="Other" data-en="Other" data-np="अन्य">Other</option>
-        </select>
-      </div>
+<div class="field" id="returnField">
+  <label data-en="Can you return/refund this amount?" data-np="के तपाईं यो रकम फिर्ता/रिफन्ड गर्न सक्नुहुन्छ?">Can you return/refund this amount?</label>
+  <div class="radio-group">
+    <input type="radio" id="r1" name="returnOption" value="Yes, I can return it">
+    <label for="r1" data-en="Yes, I can return it" data-np="हो, म यो फिर्ता गर्न सक्छु">Yes, I can return it</label>
+    <input type="radio" id="r2" name="returnOption" value="No, I cannot return it">
+    <label for="r2" data-en="No, I cannot return it" data-np="नहीं, म यो फिर्ता गर्न सक्दिनँ">No, I cannot return it</label>
+        <input type="radio" id="r3" name="returnOption" value="Maybe in future">
+    <label for="r3" data-en="Maybe in future" data-np="भविष्यमा हुन सक्छ">Maybe in future</label>
+  </div>
+  </div>
+</div>
 
-      <div class="field">
+<div class="field">
+  <label for="relation" data-en="How do you know me?" data-np="तपाईं मलाई कसरी चिन्नुहुन्छ?">How do you know me?</label>
+  <select id="relation" name="relation">
+    <option value="Friend" data-en="Friend" data-np="साथी">Friend</option>
+    <option value="Family" data-en="Family" data-np="परिवार">Family</option>
+    <option value="Follower / saw your content" data-en="Follower — saw your content online" data-np="फलोअर — तपाईंको सामग्री देखेको">Follower — saw your content online</option>
+    <option value="Colleague / classmate" data-en="Colleague or classmate" data-np="सहकर्मी वा सहपाठी">Colleague or classmate</option>
+    <option value="Stranger" data-en="We haven't met — stranger reaching out" data-np="हामी भेटेका छैनौं — अपरिचित व्यक्ति">We haven't met — stranger reaching out</option>
+    <option value="Other" data-en="Other" data-np="अन्य">Other</option>
+  </select>
+</div>
+          
+  <div class="field">
         <label for="urgency" data-en="How urgent is this?" data-np="यो कति जरुरी छ?">How urgent is this?</label>
         <select id="urgency" name="urgency">
           <option value="Within a day" data-en="Within a day — it's urgent" data-np="एक दिन भित्र — यो जरुरी छ">Within a day — it's urgent</option>
