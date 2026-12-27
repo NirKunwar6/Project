@@ -474,24 +474,20 @@ form.addEventListener("submit",async event=>{
     form.reset();
     syncHelpType();
     showThanks(applicantResponse,applicantEmail);
+ 
   }catch(error){
-    console.error("Helping Hands submission error:",error);
+    console.error("Helping Hands submission error:", error);
 
     if(error.name === "AbortError"){
       showStatus(
-        "Request timed out. Please try again.",
+        currentLang === "np"
+          ? "अनुरोध पठाउन समय लाग्यो। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।"
+          : "The request timed out. Please try again in a moment.",
         "err"
       );
-    }else{
-      showStatus(
-        "Submission failed: " + error.message,
-        "err"
-      );
-    }
-      showStatus(currentLang === "np" ? "अनुरोध पठाउन समय लाग्यो। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।" : "The request timed out. Please try again in a moment.","err");
     }else{
       // Avoid showing raw backend/AI error details to applicants.
-      showStatus(translations.error[currentLang],"err");
+      showStatus(translations.error[currentLang], "err");
     }
   }finally{
     formIsSending = false;
@@ -502,3 +498,6 @@ form.addEventListener("submit",async event=>{
 </script>
 </body>
 </html>
+
+  
+  
