@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#141a30">
+<title>Helping Hands — Nirdeshan Kunwar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#141a30;--dusk:#2c3160;--coral:#e8825a;--gold:#f2c879;--linen:#f6efe4;--trust:#5b7fa6;--ink:#0e1122}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--ink);color:var(--linen);overflow-x:hidden}
+body[data-lang="np"] *{font-family:'Noto Sans Devanagari','Work Sans',sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#langToggle{position:fixed;top:20px;right:20px;z-index:50;display:flex;background:rgba(14,17,34,.75);border:1px solid rgba(246,239,228,.2);border-radius:999px;padding:4px;backdrop-filter:blur(8px)}
+#langToggle button{border:0;background:transparent;color:#c3bfd6;font-size:.82rem;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer}
+#langToggle button.active{background:linear-gradient(120deg,var(--coral),var(--gold));color:var(--ink);font-weight:600}
+#langToggle button:focus-visible,.btn:focus-visible,.submit-btn:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#sky{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),var(--dusk) 45%,var(--night));transition:background .4s}
+#sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,rgba(246,239,228,.5),transparent),radial-gradient(1.5px 1.5px at 60% 15%,rgba(246,239,228,.4),transparent),radial-gradient(1.5px 1.5px at 80% 45%,rgba(246,239,228,.35),transparent),radial-gradient(1px 1px at 35% 60%,rgba(246,239,228,.3),transparent),radial-gradient(2px 2px at 90% 25%,rgba(246,239,228,.4),transparent);opacity:.9}
+section{position:relative;width:100%;padding:0 24px}
+#hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:28px;opacity:0;animation:rise 1s ease-out .2s forwards}
+h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(2.6rem,7vw,5.2rem);line-height:1.06;max-width:16ch;background:linear-gradient(180deg,#fff 10%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:rise 1.1s ease-out .4s forwards}
+body[data-lang="np"] h1{font-family:'Noto Sans Devanagari',serif;max-width:20ch;font-size:clamp(2.2rem,6vw,4.2rem)}
+h1 em{font-style:italic;font-weight:300}
+body[data-lang="np"] h1 em{font-style:normal}
+.hero-sub{margin-top:26px;font-size:1.08rem;line-height:1.7;color:#d8d4e8;max-width:46ch;font-weight:300;opacity:0;animation:rise 1s ease-out .7s forwards}
+.cta-row{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;opacity:0;animation:rise 1s ease-out 1s forwards}
+.btn{font-size:.95rem;font-weight:500;padding:15px 34px;border-radius:999px;cursor:pointer;border:0;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .25s,box-shadow .25s}
+.btn-primary{background:linear-gradient(120deg,var(--coral),var(--gold));color:var(--ink);font-weight:600;box-shadow:0 8px 30px rgba(232,130,90,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(232,130,90,.4)}
+.btn-ghost{background:transparent;color:var(--linen);border:1px solid rgba(246,239,228,.28)}
+.btn-ghost:hover{border-color:rgba(246,239,228,.6);transform:translateY(-2px)}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#8b87ad;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scroll-cue span:first-child{width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);animation:pulse-line 2s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse-line{0%,100%{opacity:.3}50%{opacity:1}}
+#philosophy{padding:120px 24px;display:flex;justify-content:center}
+.philosophy-inner{max-width:760px;text-align:center}
+.philosophy-inner p{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.65;color:#eae6f2}
+body[data-lang="np"] .philosophy-inner p{font-family:'Noto Sans Devanagari';font-style:normal}
+.philosophy-inner .attr{margin-top:22px;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:500}
+#how{padding:60px 24px 140px}
+.how-head{text-align:center;margin-bottom:64px}
+.how-head .eyebrow{animation:none;opacity:1}
+.how-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--linen);margin-top:14px}
+.how-grid{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(246,239,228,.12);border-radius:20px;overflow:hidden}
+.how-card{background:rgba(20,26,48,.72);padding:38px 30px}
+.how-card .mark{font-family:'Fraunces',serif;font-style:italic;font-size:1.6rem;color:var(--coral)}
+.how-card h3{font-weight:600;font-size:1.05rem;margin:16px 0 10px;color:var(--linen)}
+.how-card p{font-size:.92rem;line-height:1.6;color:#c3bfd6;font-weight:300}
+#reach{padding:20px 24px 160px;display:flex;justify-content:center}
+.form-shell{width:100%;max-width:640px;background:linear-gradient(180deg,rgba(246,239,228,.06),rgba(246,239,228,.02));border:1px solid rgba(246,239,228,.14);border-radius:28px;padding:clamp(28px,5vw,56px);backdrop-filter:blur(6px)}
+.form-head{text-align:center;margin-bottom:38px}
+.form-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.7rem,4vw,2.3rem);background:linear-gradient(120deg,var(--linen),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.form-head p{margin-top:12px;font-size:.94rem;color:#c3bfd6;font-weight:300;line-height:1.6}
+.field{margin-bottom:22px}
+.field>label{display:block;font-size:.82rem;letter-spacing:.04em;color:#e2ddef;margin-bottom:8px;font-weight:500}
+.hint{font-weight:300;color:#8b87ad;font-size:.78rem;margin-left:6px}
+input,textarea,select{width:100%;padding:13px 16px;border-radius:12px;background:rgba(14,17,34,.65);border:1px solid rgba(246,239,228,.16);color:var(--linen);font-family:'Work Sans',sans-serif;font-size:.95rem;transition:border-color .2s,background .2s}
+body[data-lang="np"] input,body[data-lang="np"] textarea,body[data-lang="np"] select{font-family:'Noto Sans Devanagari',sans-serif}
+input::placeholder,textarea::placeholder{color:#8b87ad}
+textarea{resize:vertical;min-height:120px;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);background:rgba(14,17,34,.9)}
+select{cursor:pointer}select option{background:var(--ink);color:var(--linen)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.radio-group{display:flex;gap:10px;flex-wrap:wrap}
+.radio-group input{position:absolute;opacity:0;width:1px;height:1px}
+.radio-group label{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;background:rgba(14,17,34,.65);border:1px solid rgba(246,239,228,.16);font-size:.86rem;font-weight:400;cursor:pointer;color:#d8d4e8;transition:all .2s;margin:0}
+.radio-group input:checked+label{background:linear-gradient(120deg,var(--coral),var(--gold));color:var(--ink);font-weight:600;border-color:transparent}
+.radio-group input:focus-visible+label{outline:2px solid var(--gold);outline-offset:3px}
+input[type=file]{padding:11px 14px;cursor:pointer;font-size:.88rem;color:#c3bfd6}
+input[type=file]::file-selector-button{background:linear-gradient(120deg,var(--coral),var(--gold));color:var(--ink);border:0;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer;margin-right:14px}
+.field-note{margin-top:8px;font-size:.8rem;line-height:1.55;color:#a5a0bb;font-weight:300}
+.why-note,.privacy-note,.consent-note{display:flex;gap:12px;padding:16px 18px;border-radius:14px;font-size:.82rem;line-height:1.6;font-weight:300;margin-bottom:18px}
+.why-note{background:rgba(232,130,90,.08);border:1px solid rgba(232,130,90,.25);color:#e8d4c8}
+.why-note strong{color:var(--gold);font-weight:600}
+.privacy-note{background:rgba(91,127,166,.12);border:1px solid rgba(91,127,166,.3);color:#c3d4e8}
+.consent-note{background:rgba(242,200,121,.08);border:1px solid rgba(242,200,121,.25);color:#eadfca}
+.consent-wrap{display:flex;gap:11px;align-items:flex-start;margin:0 0 24px;font-size:.83rem;line-height:1.55;color:#d8d4e8}
+.consent-wrap input{width:18px;height:18px;flex:0 0 18px;margin-top:2px;accent-color:var(--coral)}
+.submit-btn{width:100%;padding:17px;border-radius:14px;border:0;cursor:pointer;background:linear-gradient(120deg,var(--coral),var(--gold));color:var(--ink);font-weight:600;font-size:1rem;transition:transform .25s,box-shadow .25s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,130,90,.3)}
+.submit-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.status-msg{margin-top:18px;text-align:center;font-size:.9rem;min-height:20px;line-height:1.5}
+.status-msg.ok{color:#9fd6a8}.status-msg.err{color:#e8a08a}
+#thanksOverlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 30%,rgba(60,50,30,.97),rgba(14,17,34,.99) 70%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s;overflow-y:auto}
+#thanksOverlay.visible{opacity:1;visibility:visible;pointer-events:auto}
+.thanks-card{max-width:560px;width:100%;max-height:90vh;overflow-y:auto;text-align:center;transform:translateY(16px);opacity:0;transition:transform .5s,opacity .5s;padding:12px}
+#thanksOverlay.visible .thanks-card{transform:translateY(0);opacity:1}
+.thanks-glow{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;background:radial-gradient(circle,var(--gold),var(--coral) 75%);box-shadow:0 0 50px rgba(242,200,121,.5),0 0 100px rgba(232,130,90,.25);display:flex;align-items:center;justify-content:center}
+.thanks-glow svg{width:32px;height:32px}
+.thanks-eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:18px}
+.thanks-card
+h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;background:linear-gradient(180deg,#fff 10%,var(--gold) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+.thanks-card p{font-size:1rem;line-height:1.7;color:#d8d4e8;font-weight:300;margin-bottom:12px}
+.thanks-sign{margin-top:22px;font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:1rem}
+.ai-response{margin:24px 0 8px;padding:20px;text-align:left;border:1px solid rgba(242,200,121,.32);border-radius:16px;background:rgba(246,239,228,.06)}
+.ai-response h3{font-size:.95rem;color:var(--gold);margin-bottom:12px}
+.ai-response-content{font-size:.92rem;line-height:1.7;color:#eee8df;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-response-note{font-size:.76rem!important;color:#aaa4bd!important;margin-top:12px!important}
+.thanks-close{margin-top:28px;padding:13px 30px;border-radius:999px;cursor:pointer;background:transparent;border:1px solid rgba(246,239,228,.28);color:var(--linen);font-size:.9rem;font-weight:500}
+.thanks-close:hover{border-color:rgba(246,239,228,.6);transform:translateY(-2px)}
+footer{text-align:center;padding:44px 24px 60px;font-size:.8rem;color:#8b87ad;font-weight:300}
+footer .sig{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:.95rem;display:block;margin-bottom:8px}
+.hp-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:720px){.how-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.row2{grid-template-columns:1fr;gap:0}#langToggle{top:12px;right:12px}}
+</style>
+</head>
+<body data-lang="en">
+<div id="langToggle" aria-label="Language selection">
+  <button type="button" id="btnEn" class="active" aria-pressed="true" onclick="setLang('en')">EN</button>
+  <button type="button" id="btnNp" aria-pressed="false" onclick="setLang('np')">नेपाली</button>
+</div>
+<div id="sky" aria-hidden="true"></div>
+
+<section id="hero">
+  <div class="eyebrow" data-en="Helping Hands" data-np="सहयोगी हात">Helping Hands</div>
+  <h1 data-en-html="God is with you.<br><em>So am I.</em>" data-np-html="भगवान तपाईंसँग हुनुहुन्छ।<br><em>म पनि।</em>">God is with you.<br><em>So am I.</em></h1>
+  <p class="hero-sub" data-en="If you're carrying something heavy — a financial emergency, a weight on your heart, or a problem you don't know how to name — you can bring it here." data-np="तपाईंले भारी कुरा एक्लै बोक्नुपर्दैन — आर्थिक आपतकाल होस्, मनको बोझ होस्, वा नाम नै थाहा नभएको समस्या होस् — यहाँ ल्याउन सक्नुहुन्छ।">If you're carrying something heavy — a financial emergency, a weight on your heart, or a problem you don't know how to name — you can bring it here.</p>
+  <div class="cta-row">
+    <a href="#reach" class="btn btn-primary" data-en="Tell me what's going on" data-np="मलाई के भइरहेको छ भन्नुहोस्">Tell me what's going on</a>
+    <a href="#how" class="btn btn-ghost" data-en="How this works" data-np="यो कसरी काम गर्छ">How this works</a>
+  </div>
+  <div class="scroll-cue"><span></span><span data-en="scroll" data-np="स्क्रोल गर्नुहोस्">scroll</span></div>
+</section>
+
+<section id="philosophy">
+  <div class="philosophy-inner">
+    <p data-en="&quot;Dream without limits, work without excuses, fail with courage, rise with purpose, leave a legacy that inspires.&quot;" data-np="&quot;सीमा बिना सपना देख्नुहोस्, बहाना बिना काम गर्नुहोस्, साहसका साथ असफल हुनुहोस्, उद्देश्यका साथ उठ्नुहोस्, प्रेरणा दिने विरासत छोड्नुहोस्।&quot;">"Dream without limits, work without excuses, fail with courage, rise with purpose, leave a legacy that inspires."</p>
+    <div class="attr" data-en="— what I try to live by, and what I want for you too" data-np="— यो मैले जिउन खोजेको कुरा हो, र तपाईंको लागि पनि चाहेको कुरा हो">— what I try to live by, and what I want for you too</div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="how-head">
+    <div class="eyebrow" data-en="Before you write" data-np="लेख्नुअघि">Before you write</div>
+    <h2 data-en="A thoughtful review, with a human decision" data-np="विचारपूर्वक समीक्षा, अन्तिम निर्णय मानिसबाट">A thoughtful review, with a human decision</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="mark">01</div><h3 data-en="Share your situation" data-np="आफ्नो अवस्था साझा गर्नुहोस्">Share your situation</h3><p data-en="Explain what happened, what you need, and how urgent it is. Share only information you feel comfortable providing." data-np="के भयो, तपाईंलाई के चाहिन्छ र कति जरुरी छ स्पष्ट गर्नुहोस्। आफूलाई सहज लाग्ने जानकारी मात्र दिनुहोस्।">Explain what happened, what you need, and how urgent it is. Share only information you feel comfortable providing.</p></div>
+    <div class="how-card"><div class="mark">02</div><h3 data-en="AI helps organise the request" data-np="AI ले अनुरोध बुझ्न मद्दत गर्छ">AI helps organise the request</h3><p data-en="An AI system prepares preliminary guidance and a private assessment for review. It cannot prove whether a claim is true." data-np="AI प्रणालीले प्रारम्भिक सुझाव र निजी समीक्षा प्रतिवेदन तयार गर्छ। यसले दाबी सत्य हो भनेर प्रमाणित गर्न सक्दैन।">An AI system prepares preliminary guidance and a private assessment for review. It cannot prove whether a claim is true.</p></div>
+    <div class="how-card"><div class="mark">03</div><h3 data-en="Nir makes the decision" data-np="निर्णय निरले गर्नुहुन्छ">Nir makes the decision</h3><p data-en="Every request remains subject to personal review. An application or AI assessment does not guarantee financial assistance." data-np="हरेक अनुरोध व्यक्तिगत रूपमा समीक्षा गरिन्छ। आवेदन वा AI मूल्याङ्कनले आर्थिक सहयोगको ग्यारेन्टी गर्दैन।">Every request remains subject to personal review. An application or AI assessment does not guarantee financial assistance.</p></div>
+  </div>
+</section>
+<section id="reach">
+<div class="form-shell">
+  <div class="form-head">
+    <h2 data-en="What's on your heart?" data-np="तपाईंको मनमा के छ?">What's on your heart?</h2>
+    <p data-en="Take your time. The details help us understand your situation and decide what kind of guidance may be useful." data-np="आफ्नो समय लिनुहोस्। विवरणले तपाईंको अवस्था बुझ्न र कस्तो मार्गदर्शन उपयोगी हुन सक्छ भन्ने निर्णय गर्न मद्दत गर्छ।">Take your time. The details help us understand your situation and decide what kind of guidance may be useful.</p>
+  </div>
+
+  <form id="helpForm" enctype="multipart/form-data">
+    <div class="hp-trap" aria-hidden="true"><label for="website">Leave this field empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+    <div class="field">
+      <label for="name" data-en="Your full name" data-np="तपाईंको पूरा नाम">Your full name</label>
+      <input type="text" id="name" name="name" maxlength="120" autocomplete="name" placeholder="e.g. Sita Sharma" required>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="phone" data-en="Phone number" data-np="फोन नम्बर">Phone number</label><input type="tel" id="phone" name="phone" maxlength="30" autocomplete="tel" placeholder="98XXXXXXXX" required></div>
+      <div class="field"><label for="email"><span data-en="Email" data-np="इमेल">Email</span> <span class="hint" data-en="(optional)" data-np="(वैकल्पिक)">(optional)</span></label><input type="email" id="email" name="email" maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="location" data-en="Location" data-np="ठेगाना / स्थान">Location</label><input type="text" id="location" name="location" maxlength="160" placeholder="City / area" required></div>
+      <div class="field"><label for="age"><span data-en="Age" data-np="उमेर">Age</span> <span class="hint" data-en="(optional)" data-np="(वैकल्पिक)">(optional)</span></label><input type="number" id="age" name="age" min="1" max="120" placeholder="e.g. 22"></div>
+    </div>
+
+    <div class="field">
+      <label data-en="What kind of help do you need?" data-np="तपाईंलाई कस्तो खालको सहयोग चाहिन्छ?">What kind of help do you need?</label>
+      <div class="radio-group">
+        <input type="radio" id="t1" name="helpType" value="Financial emergency" checked><label for="t1" data-en="Financial emergency" data-np="आर्थिक आपतकाल">Financial emergency</label>
+        <input type="radio" id="t2" name="helpType" value="Emotional support"><label for="t2" data-en="Emotional support" data-np="भावनात्मक सहयोग">Emotional support</label>
+        <input type="radio" id="t3" name="helpType" value="Something else"><label for="t3" data-en="Something else" data-np="अरू केही">Something else</label>
+      </div>
+    </div>
+
+    <div class="field" id="amountField">
+      <label for="amount"><span data-en="Amount needed" data-np="आवश्यक रकम">Amount needed</span> <span class="hint" data-en="(approximate is fine)" data-np="(अनुमानित भए पनि हुन्छ)">(approximate is fine)</span></label>
+      <input type="text" id="amount" name="amount" maxlength="80" placeholder="e.g. NPR 5,000">
+    </div>
+    <div class="field" id="returnField">
+      <label data-en="Can you return/refund this amount?" data-np="के तपाईं यो रकम फिर्ता गर्न सक्नुहुन्छ?">Can you return/refund this amount?</label>
+      <div class="radio-group">
+        <input type="radio" id="r1" name="returnOption" value="Yes, I can return it"><label for="r1" data-en="Yes" data-np="सक्छु">Yes</label>
+        <input type="radio" id="r2" name="returnOption" value="No, I cannot return it"><label for="r2" data-en="No" data-np="सक्दिनँ">No</label>
+        <input type="radio" id="r3" name="returnOption" value="Maybe in future"><label for="r3" data-en="Maybe in future" data-np="भविष्यमा हुन सक्छ">Maybe in future</label>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="relation" data-en="How do you know me?" data-np="तपाईं मलाई कसरी चिन्नुहुन्छ?">How do you know me?</label>
+      <select id="relation" name="relation">
+        <option value="Friend" data-en="Friend" data-np="साथी">Friend</option>
+        <option value="Family" data-en="Family" data-np="परिवार">Family</option>
+        <option value="Follower / saw your content online" data-en="Follower — saw your content online" data-np="फलोअर — तपाईंको सामग्री देखेको">Follower — saw your content online</option>
+        <option value="Colleague / classmate" data-en="Colleague or classmate" data-np="सहकर्मी वा सहपाठी">Colleague or classmate</option>
+        <option value="Stranger" data-en="We haven't met — stranger reaching out" data-np="हामी भेटेका छैनौं — अपरिचित व्यक्ति">We haven't met — stranger reaching out</option>
+        <option value="Other" data-en="Other" data-np="अन्य">Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="urgency" data-en="How urgent is this?" data-np="यो कति जरुरी छ?">How urgent is this?</label>
+      <select id="urgency" name="urgency">
+        <option value="Within a day" data-en="Within a day — it's urgent" data-np="एक दिनभित्र — जरुरी">Within a day — it's urgent</option>
+        <option value="This week" data-en="Sometime this week" data-np="यो हप्ताभित्र">Sometime this week</option>
+        <option value="No rush" data-en="No rush, whenever you can" data-np="हतार छैन">No rush, whenever you can</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="reason" data-en="Tell me your situation, honestly" data-np="आफ्नो अवस्था इमानदारीपूर्वक बताउनुहोस्">Tell me your situation, honestly</label>
+      <textarea id="reason" name="reason" minlength="20" maxlength="6000" placeholder="What happened? What do you need, and why? Share as much detail as feels right." required></textarea>
+    </div>
+    <div class="field">
+      <label for="proof"><span data-en="Supporting document or photo" data-np="समर्थन गर्ने कागजात वा फोटो">Supporting document or photo</span> <span class="hint" data-en="(optional)" data-np="(वैकल्पिक)">(optional)</span></label>
+      <input type="file" id="proof" name="proof" accept="image/jpeg,image/png,image/webp,application/pdf">
+      <p class="field-note" data-en="Optional. You may attach one image or PDF (maximum 5 MB). Please hide unrelated personal or financial information. Videos are not accepted in this first version." data-np="वैकल्पिक। एउटा फोटो वा PDF (अधिकतम ५ MB) जोड्न सक्नुहुन्छ। सम्बन्धित नभएको निजी वा वित्तीय जानकारी छोप्नुहोस्। यस प्रारम्भिक संस्करणमा भिडियो स्वीकार गरिँदैन।">Optional. You may attach one image or PDF (maximum 5 MB). Please hide unrelated personal or financial information. Videos are not accepted in this first version.</p>
+    </div>
+
+    <div class="why-note"><span aria-hidden="true">●</span><span data-en-html="<strong>Why these questions:</strong> They help organise your request and identify what may need follow-up. An AI system can make mistakes and cannot establish whether a statement or document is genuine. Missing proof does not automatically mean a request is untrue or less important." data-np-html="<strong>यी प्रश्न किन:</strong> यसले तपाईंको अनुरोध बुझ्न र थप जानकारी चाहिने कुरा पहिचान गर्न मद्दत गर्छ। AI ले गल्ती गर्न सक्छ र कुनै विवरण वा कागजात वास्तविक हो भनेर प्रमाणित गर्न सक्दैन। प्रमाण नहुँदैमा अनुरोध झुटो वा कम महत्त्वपूर्ण हुँदैन।"><strong>Why these questions:</strong> They help organise your request and identify what may need follow-up. An AI system can make mistakes and cannot establish whether a statement or document is genuine. Missing proof does not automatically mean a request is untrue or less important.</span></div>
+
+    <div class="privacy-note"><span aria-hidden="true">●</span><span data-en="Your request and any attachment will be sent to the Helping Hands service for review. AI processing is used to prepare preliminary guidance and a private assessment for Nir. Information may be processed by the backend, AI and email providers. Do not submit passwords, bank PINs, or information that is not needed." data-np="तपाईंको अनुरोध र संलग्न कागजात समीक्षा गर्न Helping Hands सेवामा पठाइनेछ। AI ले प्रारम्भिक मार्गदर्शन र निरका लागि निजी मूल्याङ्कन तयार गर्छ। जानकारी backend, AI र इमेल सेवा प्रदायकबाट प्रशोधन हुन सक्छ। पासवर्ड, बैंक PIN वा आवश्यक नभएको जानकारी नपठाउनुहोस्।">Your request and any attachment will be sent to the Helping Hands service for review. AI processing is used to prepare preliminary guidance and a private assessment for Nir. Information may be processed by the backend, AI and email providers. Do not submit passwords, bank PINs, or information that is not needed.</span></div>
+      <label class="consent-wrap" for="aiConsent">
+      <input type="checkbox" id="aiConsent" name="aiConsent" required>
+      <span data-en="I understand that my application will be processed using an AI service to prepare preliminary guidance and a private assessment. I understand that AI can make mistakes and that Nir makes the final decision. I agree to submit this information for that purpose." data-np="प्रारम्भिक मार्गदर्शन र निजी मूल्याङ्कन तयार गर्न मेरो आवेदन AI सेवाबाट प्रशोधन हुनेछ भन्ने कुरा मैले बुझेको छु। AI बाट गल्ती हुन सक्छ र अन्तिम निर्णय निरले गर्नुहुन्छ भन्ने पनि बुझेको छु। यस प्रयोजनका लागि जानकारी पठाउन म सहमत छु।">I understand that my application will be processed using an AI service to prepare preliminary guidance and a private assessment. I understand that AI can make mistakes and that Nir makes the final decision. I agree to submit this information for that purpose.</span>
+    </label>
+
+    <button type="submit" class="submit-btn" id="submitBtn" data-en="Send my request" data-np="मेरो अनुरोध पठाउनुहोस्">Send my request</button>
+    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+  </form>
+</div>
+</section>
+
+<footer><span class="sig" data-en="Rise with purpose." data-np="उद्देश्यका साथ उठ्नुहोस्।">Rise with purpose.</span><span data-en="You are not alone in this. — Nirdeshan" data-np="तपाईं यसमा एक्लै हुनुहुन्न। — निर्देशन">You are not alone in this. — Nirdeshan</span></footer>
+
+<div id="thanksOverlay" role="dialog" aria-modal="true" aria-labelledby="thanksTitle" aria-hidden="true">
+  <div class="thanks-card">
+    <div class="thanks-glow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5L9.5 18L20 6.5" stroke="#141a30" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="thanks-eyebrow" data-en="Request received" data-np="अनुरोध प्राप्त भयो">Request received</div>
+    <h2 id="thanksTitle" data-en="Thank you for reaching out." data-np="सम्पर्क गर्नुभएकोमा धन्यवाद।">Thank you for reaching out.</h2>
+    <p id="thanksIntro" data-en="Your request has been received for review. This does not guarantee financial assistance." data-np="तपाईंको अनुरोध समीक्षाका लागि प्राप्त भएको छ। यसले आर्थिक सहयोगको ग्यारेन्टी गर्दैन।">Your request has been received for review. This does not guarantee financial assistance.</p>
+    <div class="ai-response" id="aiResponsePanel" hidden>
+      <h3 data-en="A message for you" data-np="तपाईंका लागि सन्देश">A message for you</h3>
+      <div class="ai-response-content" id="aiResponseContent"></div>
+      <p class="ai-response-note" data-en="This is preliminary AI-generated guidance, not an approval or promise of assistance. If you provided an email address, the response may also be sent there." data-np="यो AI द्वारा तयार गरिएको प्रारम्भिक मार्गदर्शन हो, सहयोग स्वीकृति वा वाचा होइन। तपाईंले इमेल दिनुभएको छ भने जवाफ त्यहाँ पनि पठाउन सकिन्छ।">This is preliminary AI-generated guidance, not an approval or promise of assistance. If you provided an email address, the response may also be sent there.</p>
+    </div>
+    <div class="thanks-sign" data-en="With care, Helping Hands — Nirdeshan" data-np="मायासहित, सहयोगी हात — निर्देशन">With care, Helping Hands — Nirdeshan</div>
+    <button type="button" class="thanks-close" id="thanksClose" data-en="Close" data-np="बन्द गर्नुहोस्">Close</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/*
+ * IMPORTANT SETUP:
+ * 1. Deploy a secure backend endpoint (for example, a Cloudflare Worker).
+ * 2. Set API_ENDPOINT below to that endpoint's HTTPS URL.
+ * 3. The backend must validate inputs/files, call the AI provider, email Nir's
+ *    private report, and email the applicant only when an email was supplied.
+ * 4. Never put an AI API key, email-provider secret, or private credential here.
+ *
+ * Expected successful backend JSON:
+ * {
+ *   "success": true,
+ *   "applicantResponse": "A short, respectful response for the applicant.",
+ *   "caseReference": "HH-optional-reference"
+ * }
+ *
+ * The backend must send Nir's report regardless of whether applicant email exists.
+ * If email is supplied, the backend should email the same applicantResponse too.
+ */
+const API_ENDPOINT = "https://YOUR-BACKEND-DOMAIN.example/api/submit";
+
+const translations = {
+  sending:{en:"Sending securely...",np:"सुरक्षित रूपमा पठाउँदै..."},
+  submit:{en:"Send my request",np:"मेरो अनुरोध पठाउनुहोस्"},
+  success:{en:"Your request has been received.",np:"तपाईंको अनुरोध प्राप्त भएको छ।"},
+  error:{en:"We couldn't submit your request. Please try again later or contact us directly.",np:"अनुरोध पठाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस् वा सिधै सम्पर्क गर्नुहोस्।"},
+  endpoint:{en:"The application service is not configured yet. Please try again later.",np:"आवेदन सेवा अझै सेटअप भएको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।"},
+  file:{en:"Please attach only one JPG, PNG, WebP image or PDF up to 5 MB.",np:"कृपया ५ MB सम्मको एउटा JPG, PNG, WebP फोटो वा PDF मात्र जोड्नुहोस्।"},
+  email:{en:"Please enter a valid email address or leave the email field empty.",np:"कृपया सही इमेल लेख्नुहोस् वा इमेल खाली छोड्नुहोस्।"}
+};
+let currentLang = "en";
+
+function setLang(lang){
+  currentLang = lang;
+  document.body.dataset.lang = lang;
+  document.documentElement.lang = lang === "np" ? "ne" : "en";
+  document.getElementById("btnEn").classList.toggle("active",lang === "en");
+  document.getElementById("btnNp").classList.toggle("active",lang === "np");
+  document.getElementById("btnEn").setAttribute("aria-pressed",String(lang === "en"));
+  document.getElementById("btnNp").setAttribute("aria-pressed",String(lang === "np"));
+
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    const value = lang === "np" ? el.getAttribute("data-np") : el.getAttribute("data-en");
+    if(value !== null) el.textContent = value;
+  });
+  document.querySelectorAll("[data-en-html]").forEach(el=>{
+    const value = lang === "np" ? el.getAttribute("data-np-html") : el.getAttribute("data-en-html");
+    if(value !== null) el.innerHTML = value;
+  });
+  // Translate option labels while preserving their submitted values.
+  document.querySelectorAll("option[data-en]").forEach(el=>{
+    const value = lang === "np" ? el.getAttribute("data-np") : el.getAttribute("data-en");
+    if(value !== null) el.textContent = value;
+  });
+  const name = document.getElementById("name");
+  const location = document.getElementById("location");
+  const amount = document.getElementById("amount");
+  const reason = document.getElementById("reason");
+  name.placeholder = lang === "np" ? "जस्तै: सीता शर्मा" : "e.g. Sita Sharma";
+  location.placeholder = lang === "np" ? "शहर / क्षेत्र" : "City / area";
+  amount.placeholder = lang === "np" ? "जस्तै: रु ५,०००" : "e.g. NPR 5,000";
+  reason.placeholder = lang === "np" ? "के भयो? तपाईंलाई के चाहिन्छ, र किन? आफूलाई उचित लाग्ने विवरण साझा गर्नुहोस्।" : "What happened? What do you need, and why? Share as much detail as feels right.";
+  document.getElementById("submitBtn").textContent = formIsSending ? translations.sending[lang] : translations.submit[lang];
+}
+const sky = document.getElementById("sky");
+function updateSky(){
+  const maxScroll = Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  const progress = Math.min(window.scrollY/maxScroll,1);
+  const warmth = Math.min(progress*1.4,1);
+  sky.style.background = `linear-gradient(180deg,#141a30 0%,rgba(44,49,96,.9) 30%,rgba(${Math.round(44+warmth*70)},${Math.round(49+warmth*55)},${Math.round(96-warmth*40)},.95) 60%,rgba(${Math.round(20+warmth*40)},${Math.round(23+warmth*20)},${Math.round(46-warmth*10)},1) 100%)`;
+}
+window.addEventListener("scroll",updateSky,{passive:true});
+window.addEventListener("resize",updateSky);
+updateSky();
+
+const form = document.getElementById("helpForm");
+const amountField = document.getElementById("amountField");
+const returnField = document.getElementById("returnField");
+const amountInput = document.getElementById("amount");
+const submitBtn = document.getElementById("submitBtn");
+const statusMsg = document.getElementById("statusMsg");
+const thanksOverlay = document.getElementById("thanksOverlay");
+const proofInput = document.getElementById("proof");
+let formIsSending = false;
+
+function syncHelpType(){
+  const selected = form.querySelector('input[name="helpType"]:checked')?.value;
+  const financial = selected === "Financial emergency";
+  amountField.hidden = !financial;
+  returnField.hidden = !financial;
+  amountInput.required = financial;
+  if(!financial){
+    amountInput.value = "";
+    form.querySelectorAll('input[name="returnOption"]').forEach(r=>r.checked=false);
+  }
+}
+form.querySelectorAll('input[name="helpType"]').forEach(r=>r.addEventListener("change",syncHelpType));
+syncHelpType();
+
+function showStatus(message,type){
+  statusMsg.textContent = message;
+  statusMsg.className = "status-msg" + (type ? " " + type : "");
+}
+
+function showThanks(response,email){
+  const panel = document.getElementById("aiResponsePanel");
+  const responseText = document.getElementById("aiResponseContent");
+  const safeResponse = typeof response === "string" ? response.trim() : "";
+  if(safeResponse){
+    responseText.textContent = safeResponse;
+    panel.hidden = false;
+  }else{
+    panel.hidden = true;
+    responseText.textContent = "";
+  }
+  const intro = document.getElementById("thanksIntro");
+  if(email){
+    intro.textContent = currentLang === "np"
+      ? "तपाईंको अनुरोध समीक्षाका लागि प्राप्त भएको छ। उपलब्ध भएमा जवाफ तपाईंको इमेलमा पनि पठाइनेछ।"
+      : "Your request has been received for review. The applicant response will also be sent to your email if the service confirms delivery.";
+  }else{
+    intro.textContent = currentLang === "np"
+      ? "तपाईंको अनुरोध प्राप्त भएको छ। तल तपाईंका लागि तयार गरिएको प्रारम्भिक जवाफ पढ्नुहोस्।"
+      : "Your request has been received. Please read the preliminary response prepared for you below.";
+  }
+  thanksOverlay.classList.add("visible");
+  thanksOverlay.setAttribute("aria-hidden","false");
+  document.getElementById("thanksClose").focus();
+}
+
+function closeThanks(){
+  thanksOverlay.classList.remove("visible");
+  thanksOverlay.setAttribute("aria-hidden","true");
+}
+document.getElementById("thanksClose").addEventListener("click",closeThanks);
+document.addEventListener("keydown",e=>{
+  if(e.key === "Escape" && thanksOverlay.classList.contains("visible")) closeThanks();
+});
+
+function validateAttachment(){
+  const file = proofInput.files && proofInput.files[0];
+  if(!file) return true;
+  const allowed = ["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!allowed.includes(file.type) || file.size > 5*1024*1024){
+    showStatus(translations.file[currentLang],"err");
+    proofInput.focus();
+    return false;
+  }
+  return true;
+}
+
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(formIsSending) return;
+
+  if(!form.reportValidity()) return;
+  if(!validateAttachment()) return;
+
+  const email = document.getElementById("email").value.trim();
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showStatus(translations.email[currentLang],"err");
+    document.getElementById("email").focus();
+    return;
+  }
+
+  // Honeypot: silently stop simple automated submissions.
+  if(document.getElementById("website").value.trim() !== "") return;
+
+  if(!API_ENDPOINT.startsWith("https://") || API_ENDPOINT.includes("YOUR-BACKEND-DOMAIN")){
+    showStatus(translations.endpoint[currentLang],"err");
+    console.error("Configure API_ENDPOINT with your deployed HTTPS backend URL before publishing.");
+    return;
+  }
+
+  formIsSending = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = translations.sending[currentLang];
+  showStatus("","");
+
+  try{
+    const payload = new FormData(form);
+    payload.delete("website");
+    payload.delete("aiConsent");
+    payload.set("language",currentLang);
+    payload.set("consentToAIProcessing","true");
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(()=>controller.abort(),45000);
+    let response;
+    try{
+      response = await fetch(API_ENDPOINT,{
+        method:"POST",
+        body:payload,
+        headers:{"Accept":"application/json"},
+        signal:controller.signal
+      });
+    }finally{
+      clearTimeout(timeoutId);
+    }
+
+    let result = {};
+    try{ result = await response.json(); }catch(_parseError){}
+
+    if(!response.ok || result.success !== true){
+      const message = typeof result.message === "string" ? result.message : translations.error[currentLang];
+      throw new Error(message);
+    }
+
+    showStatus(translations.success[currentLang],"ok");
+    const applicantResponse = typeof result.applicantResponse === "string"
+      ? result.applicantResponse
+      : (currentLang === "np"
+        ? "तपाईंको अनुरोध प्राप्त भएको छ। निरले समीक्षा गरेपछि आवश्यक परे थप जानकारीका लागि सम्पर्क गर्नुहुनेछ।"
+        : "Your request has been received. Nir will review it and contact you if further information is needed.");
+    const applicantEmail = email;
+    form.reset();
+    syncHelpType();
+    showThanks(applicantResponse,applicantEmail);
+  }catch(error){
+    console.error("Helping Hands submission error:",error);
+    if(error.name === "AbortError"){
+      showStatus(currentLang === "np" ? "अनुरोध पठाउन समय लाग्यो। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।" : "The request timed out. Please try again in a moment.","err");
+    }else{
+      // Avoid showing raw backend/AI error details to applicants.
+      showStatus(translations.error[currentLang],"err");
+    }
+  }finally{
+    formIsSending = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = translations.submit[currentLang];
+  }
+});
+</script>
+</body>
+</html>
