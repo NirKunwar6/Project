@@ -407,89 +407,122 @@ function validateAttachment(){
   return true;
 }
 
-form.addEventListener("submit",async event=>{
-  event.preventDefault();
-  if(formIsSending) return;
 
-  if(!form.reportValidity()) return;
-  if(!validateAttachment()) return;
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (formIsSending) return;
+  if (!form.reportValidity()) return;
+  if (!validateAttachment()) return;
 
   const email = document.getElementById("email").value.trim();
-  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    showStatus(translations.email[currentLang],"err");
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showStatus(translations.email[currentLang], "err");
     document.getElementById("email").focus();
     return;
   }
 
-  // Honeypot: silently stop simple automated submissions.
-  if(document.getElementById("website").value.trim() !== "") return;
+  if (document.getElementById("website").value.trim() !== "") return;
 
-  if(!API_ENDPOINT.startsWith("https://") || API_ENDPOINT.includes("YOUR-BACKEND-DOMAIN")){
-    showStatus(translations.endpoint[currentLang],"err");
-    console.error("Configure API_ENDPOINT with your deployed HTTPS backend URL before publishing.");
+  if (
+    !API_ENDPOINT.startsWith("https://") ||
+    API_ENDPOINT.includes("YOUR-BACKEND-DOMAIN")
+  ) {
+    showStatus(translations.endpoint[currentLang], "err");
+    console.error("Invalid API endpoint:", API_ENDPOINT);
     return;
   }
 
   formIsSending = true;
   submitBtn.disabled = true;
   submitBtn.textContent = translations.sending[currentLang];
-  showStatus("","");
+  showStatus("", "");
 
-  try{
+  try {
     const payload = new FormData(form);
+
     payload.delete("website");
     payload.delete("aiConsent");
-    payload.set("language",currentLang);
-    payload.set("consentToAIProcessing","true");
+
+    payload.set("language", currentLang);
+    payload.set("consentToAIProcessing", "true");
+
+    console.log("Submitting to:", API_ENDPOINT);
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(()=>controller.abort(),45000);
+    const timeoutId = setTimeout(() => controller.abort(), 45000);
+
     let response;
-    try{
-      response = await fetch(API_ENDPOINT,{
-        method:"POST",
-        body:payload,
-        headers:{"Accept":"application/json"},
-        signal:controller.signal
+    let responseText;
+
+    try {
+      response = await fetch(API_ENDPOINT, {
+        method: "POST",
+        body: payload,
+        headers: {
+          "Accept": "application/json"
+        },
+        signal: controller.signal
       });
-    }finally{
+
+      responseText = await response.text();
+    } finally {
       clearTimeout(timeoutId);
     }
 
-    let result = {};
-    try{ result = await response.json(); }catch(_parseError){}
+    console.log("Backend HTTP status:", response.status);
+    console.log("Backend response:", responseText);
 
-    if(!response.ok || result.success !== true){
-      const message = typeof result.message === "string" ? result.message : translations.error[currentLang];
-      throw new Error(message);
+    let result;
+
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(
+        "Backend returned an invalid response. HTTP " + response.status
+      );
     }
 
-    showStatus(translations.success[currentLang],"ok");
-    const applicantResponse = typeof result.applicantResponse === "string"
-      ? result.applicantResponse
-      : (currentLang === "np"
-        ? "तपाईंको अनुरोध प्राप्त भएको छ। निरले समीक्षा गरेपछि आवश्यक परे थप जानकारीका लागि सम्पर्क गर्नुहुनेछ।"
-        : "Your request has been received. Nir will review it and contact you if further information is needed.");
+    if (!response.ok || result.success !== true) {
+      throw new Error(
+        result.message || "Submission failed. HTTP " + response.status
+      );
+    }
+
+    showStatus(translations.success[currentLang], "ok");
+
+    const applicantResponse =
+      typeof result.applicantResponse === "string"
+        ? result.applicantResponse
+        : (
+          currentLang === "np"
+            ? "तपाईंको अनुरोध प्राप्त भएको छ। समीक्षा गरेपछि आवश्यक परे सम्पर्क गरिनेछ।"
+            : "Your request has been received. It will be reviewed and you will be contacted if necessary."
+        );
+
     const applicantEmail = email;
+
     form.reset();
     syncHelpType();
-    showThanks(applicantResponse,applicantEmail);
- 
-  }catch(error){
+    showThanks(applicantResponse, applicantEmail);
+
+  } catch (error) {
     console.error("Helping Hands submission error:", error);
 
-    if(error.name === "AbortError"){
-      showStatus(
-        currentLang === "np"
-          ? "अनुरोध पठाउन समय लाग्यो। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।"
-          : "The request timed out. Please try again in a moment.",
-        "err"
-      );
-    }else{
-      // Avoid showing raw backend/AI error details to applicants.
-      showStatus(translations.error[currentLang], "err");
+    let errorMessage;
+
+    if (error.name === "AbortError") {
+      errorMessage = "Request timed out. Please try again.";
+    } else if (error instanceof TypeError) {
+      errorMessage = "Network or CORS error. Please check your connection and backend settings.";
+    } else {
+      errorMessage = error.message || "Unknown submission error.";
     }
-  }finally{
+
+    showStatus(errorMessage, "err");
+
+  } finally {
     formIsSending = false;
     submitBtn.disabled = false;
     submitBtn.textContent = translations.submit[currentLang];
